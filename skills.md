@@ -92,6 +92,16 @@ room.onMessage<T>(m => { /* m = { from: { uid, login }, data: T, at: number } â€
 room.onPeers(peers => { /* peers = { uid, login }[] */ })
 room.close()
 
+// Live audio/video (Cloudflare Realtime SFU). Same room id and mcp.json `rooms` rule as app.rooms:
+// the rule's `authorize` action admits viewers; its optional `publish` action admits publishers
+// ("rooms": [{ "pattern": "show:*", "authorize": "can_join", "publish": "can_go_live" }]); none = nobody publishes.
+const video = await app.video.join('show:friday', { publish: cameraStream, quality: 'high' }) // publish optional; rejects (403) if refused
+video.remotes                              // { uid, login, stream: MediaStream }[] -> <video autoPlay playsInline> srcObject
+video.onRemoteAdded(r => attach(r.stream)); video.onRemoteRemoved(uid => detach(uid))
+video.publish(stream); video.unpublish(); video.leave()
+// React: const { remotes, status, error } = useVideo('show:friday', { publish: cameraStream }) // status: idle|joining|live|error
+// Simulcast (3 layers, bitrate-capped), max 4 publishers per room; quality 'high'|'medium'|'low' picks the layer you receive.
+
 // Secret-injecting API proxy
 const res = await app.proxy.fetch('api.example.com/v1/data')
 
