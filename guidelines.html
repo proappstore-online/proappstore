@@ -90,7 +90,7 @@ git push origin main</code></div>
         <tr><td>Bundler</td><td>Vite</td><td>^8.0</td></tr>
         <tr><td>Styling</td><td>Tailwind CSS</td><td>^4.2</td></tr>
         <tr><td>Hosting</td><td>Cloudflare R2</td><td>Auto-deploy on push</td></tr>
-        <tr><td>Backend</td><td>@proappstore/sdk</td><td>Auth, DB, Storage, Maps, Rooms, Subscription</td></tr>
+        <tr><td>Backend</td><td>@proappstore/sdk</td><td>Auth, DB, Storage, Maps, Rooms, Billing</td></tr>
         <tr><td>Package Manager</td><td>pnpm</td><td>^10.30</td></tr>
         <tr><td>Node</td><td>-</td><td>&ge;22</td></tr>
       </table>
@@ -167,13 +167,12 @@ app.kv          // Per-user key-value storage
 app.counters    // Shared atomic counters
 app.rooms       // Real-time WebSocket rooms
 app.proxy       // Secret-injecting API proxy
-app.subscription // Stripe checkout, billing portal
+app.billing      // Checkout for what your app sells (10% platform fee)
 app.license     // Per-app license keys</code></div>
 
       <h3>Hooks (recommended for React)</h3>
       <div class="code-block"><code>import { useProAuth } from '@proappstore/sdk/hooks'        // auth state
-import { useProSubscription } from '@proappstore/sdk/hooks' // subscription
-import { useProGate } from '@proappstore/sdk/hooks'         // combined gate</code></div>
+import { useProGate } from '@proappstore/sdk/hooks'         // auth gate</code></div>
 
       <!-- Privacy -->
       <h2 id="privacy">Privacy Rules</h2>
@@ -185,7 +184,7 @@ import { useProGate } from '@proappstore/sdk/hooks'         // combined gate</co
       </div>
       <div class="rule-card">
         <strong>No ads</strong>
-        <p>No advertising of any kind. Revenue comes from subscriptions, not user attention.</p>
+        <p>No advertising of any kind. Revenue comes from a 10% fee on transactions, not user attention.</p>
       </div>
       <div class="rule-card">
         <strong>Minimal data collection</strong>
@@ -242,7 +241,7 @@ git push origin main
       </ul>
 
       <h3>Revenue</h3>
-      <p>ProAppStore uses one platform subscription for Pro access. Apps should not add their own checkout, in-app upgrade prompts, or hidden paywalls.</p>
+      <p>ProAppStore has no subscription. Apps are free to use, and the platform takes a 10% fee on each transaction processed through an app; the creator receives the rest through Stripe Connect. Sell through <code>app.billing</code> so the fee and payout are handled by the platform. Apps should not add a separate checkout that bypasses it, in-app upgrade prompts, or hidden paywalls.</p>
 
       <div class="gl-cta-box">
         <h3 class="gl-cta-heading">Ready to build?</h3>

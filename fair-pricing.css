@@ -53,3 +53,7 @@
 
 .fair-table-hint { display: none; }
 @media(max-width: 760px) { .fair-table-hint { display: block; font-size: .8rem; color: var(--muted); } }
+.fair-split-two { grid-template-columns: 10fr 90fr; }
+.fair-split-two span:nth-child(2) { background: #0f766e; }
+.fair-cards-two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media(max-width: 480px) { .fair-cards-two { grid-template-columns: 1fr; } }

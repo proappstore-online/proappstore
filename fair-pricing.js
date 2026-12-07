@@ -1,56 +1,44 @@
-/* Proposed policy v2. Educational calculator only: no billing or tracking. */
+/* Educational calculator only: no billing or tracking. Platform fee is 10% of each transaction. */
 (function () {
   'use strict';
-  function calculate({ direct, shared, others, average, days, cap, devWeight = 1, promoWeight = 1 }) {
-    for (const value of [direct, shared, others, average, days, cap, devWeight, promoWeight]) {
+  const FEE_RATE = 0.10;
+  function calculate({ amount, count }) {
+    for (const value of [amount, count]) {
       if (!Number.isFinite(value) || value < 0) throw new RangeError('Use finite, nonnegative values.');
     }
-    if (!Number.isInteger(others) || !Number.isInteger(days) || days > 31 || average < 1 || average > 31) {
-      throw new RangeError('Use whole user counts, whole active days from 0 to 31, and an average from 1 to 31.');
-    }
-    const units = others * average + days;
-    const share = units ? days / units : 0;
-    const cost = days ? direct / (others + 1) + shared * share : 0;
-    const reward = (direct + shared) * share;
-    const quoted = cost + reward;
-    const factor = quoted ? Math.min(1, cap / quoted) : 0;
-    const collectedReward = reward * factor;
-    const combinedWeight = devWeight + promoWeight;
-    const contributionPool = collectedReward * 0.80;
-    const rebate = combinedWeight ? 0 : contributionPool;
+    if (!Number.isInteger(count)) throw new RangeError('Use a whole number of sales.');
+    const unitPlatform = Math.round(amount * FEE_RATE * 100) / 100;
+    const unitCreator = Math.round((amount - unitPlatform) * 100) / 100;
     return {
-      units, share, quoted, cost: cost * factor,
-      platform: collectedReward * 0.10,
-      founder: collectedReward * 0.10,
-      team: combinedWeight ? contributionPool * devWeight / combinedWeight : 0,
-      promoter: combinedWeight ? contributionPool * promoWeight / combinedWeight : 0,
-      rebate, shortfall: cost * (1 - factor),
-      total: quoted * factor - rebate,
+      gross: amount * count,
+      platform: unitPlatform * count,
+      creator: unitCreator * count,
+      unitPlatform, unitCreator,
     };
   }
-  if (typeof module !== 'undefined' && module.exports) module.exports = { calculate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { calculate, FEE_RATE };
   if (typeof document === 'undefined') return;
   const form = document.getElementById('fair-calculator');
   if (!form) return;
   form.addEventListener('submit', event => event.preventDefault());
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   function render() {
     const error = document.getElementById('fair-error');
     const results = document.getElementById('fair-results');
     if (!form.checkValidity()) {
-      error.textContent = 'Enter valid values in every field to calculate your share.';
+      error.textContent = 'Enter valid values in every field to calculate the split.';
       results.hidden = true;
       return;
     }
-    const data = {};
-    for (const name of ['direct', 'shared', 'others', 'average', 'days', 'cap', 'devWeight', 'promoWeight']) data[name] = Number(form.elements[name].value);
-    const result = calculate(data);
+    const result = calculate({ amount: Number(form.elements.amount.value), count: Number(form.elements.count.value) });
     error.textContent = '';
     results.hidden = false;
-    for (const name of ['cost', 'platform', 'founder', 'team', 'promoter', 'rebate', 'shortfall']) {
-      document.getElementById('fair-' + name).textContent = '$' + result[name].toFixed(4);
-    }
-    document.getElementById('fair-total').textContent = '$' + (Math.round((result.total + Number.EPSILON) * 100) / 100).toFixed(2);
-    document.getElementById('fair-share').textContent = data.days + ' of ' + result.units.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' benefit units · ' + (result.share * 100).toFixed(2) + '% share';
+    document.getElementById('fair-creator').textContent = money.format(result.creator);
+    document.getElementById('fair-share').textContent = '90% of ' + money.format(result.gross) + ' in sales';
+    document.getElementById('fair-gross').textContent = money.format(result.gross);
+    document.getElementById('fair-platform').textContent = money.format(result.platform);
+    document.getElementById('fair-unit-platform').textContent = money.format(result.unitPlatform);
+    document.getElementById('fair-unit-creator').textContent = money.format(result.unitCreator);
   }
   form.addEventListener('input', render);
   render();

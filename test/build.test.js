@@ -465,3 +465,14 @@ test('app detail pages link the app website only when websiteUrl is set, and ref
     assert.throws(() => runBuild({ registryPath: fixture, outDir: tmp }), /Command failed/);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('no public page promises a platform subscription or a usage-pool payout', () => {
+  const root = path.join(__dirname, '..');
+  const pages = ['index.html', 'pricing.html', 'fair-pricing.html', 'dating-economics.html', 'ownership.html',
+    'services.html', 'about.html', 'terms.html', 'guidelines.html', 'skills.md', 'llms.txt'];
+  for (const page of pages) {
+    const text = fs.readFileSync(path.join(root, page), 'utf8');
+    assert.doesNotMatch(text, /\$5\s*\/\s*(mo|month)|\$40\/yr|reward pool|Spotify-style|10\/10\/80/i, page);
+  }
+  assert.match(fs.readFileSync(path.join(root, 'pricing.html'), 'utf8'), /10% fee/);
+});

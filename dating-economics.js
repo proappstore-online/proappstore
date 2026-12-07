@@ -1,21 +1,20 @@
 /* Illustrative scenario only. Does not bill users or accept investments. */
 (function () {
   'use strict';
-  function project({ mau, unitCost, overhead = 0, payPercent, sponsor = 0, reserve = 0 }) {
-    for (const value of [mau, unitCost, overhead, payPercent, sponsor, reserve]) {
+  const FEE_RATE = 0.10;
+  function project({ mau, unitCost, overhead = 0, buyPercent, avgSpend, sponsor = 0, reserve = 0 }) {
+    for (const value of [mau, unitCost, overhead, buyPercent, avgSpend, sponsor, reserve]) {
       if (!Number.isFinite(value) || value < 0) throw new RangeError('Use finite, nonnegative values.');
     }
-    if (!Number.isInteger(mau) || payPercent > 100) throw new RangeError('Use whole users and a paying share from 0 to 100.');
+    if (!Number.isInteger(mau) || buyPercent > 100) throw new RangeError('Use whole users and a buying share from 0 to 100.');
     const cost = mau * unitCost + overhead;
-    const reimbursement = mau ? cost * payPercent / 100 : 0;
-    const rewards = reimbursement;
-    const revenue = reimbursement + rewards;
-    const burn = Math.max(0, cost - reimbursement);
+    const gross = mau * buyPercent / 100 * avgSpend;
+    const platform = gross * FEE_RATE;
+    const creator = gross - platform;
+    const burn = Math.max(0, cost - platform);
     const subsidy = Math.min(sponsor, burn);
     const gap = burn - subsidy;
-    return { cost, revenue, reimbursement, rewards, platform: rewards * .1,
-      founder: rewards * .1, contributors: rewards * .8, subsidy, gap,
-      runway: gap ? reserve / gap : null };
+    return { cost, gross, platform, creator, subsidy, gap, runway: gap ? reserve / gap : null };
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = { project };
   if (typeof document === 'undefined') return;
@@ -29,9 +28,9 @@
     document.getElementById('growth-results').hidden = !valid;
     if (!valid) return;
     const input = {};
-    for (const key of ['mau', 'unitCost', 'overhead', 'payPercent', 'sponsor', 'reserve']) input[key] = Number(form.elements[key].value);
+    for (const key of ['mau', 'unitCost', 'overhead', 'buyPercent', 'avgSpend', 'sponsor', 'reserve']) input[key] = Number(form.elements[key].value);
     const result = project(input);
-    for (const key of ['cost', 'revenue', 'reimbursement', 'platform', 'founder', 'contributors', 'subsidy', 'gap']) {
+    for (const key of ['cost', 'gross', 'platform', 'creator', 'subsidy', 'gap']) {
       document.getElementById('growth-' + key).textContent = money.format(result[key]);
     }
     document.getElementById('growth-runway').textContent = result.runway === null

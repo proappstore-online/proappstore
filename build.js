@@ -130,14 +130,14 @@ const platformFeatures = [
   ['Per-app SQL Database', 'Full D1 access. Custom schema, indexes, joins. Your own isolated database.'],
   ['Auth (GitHub + Google + Email)', 'Platform-level sign-in. One account across all Pro apps.'],
   ['Real-time Rooms', 'WebSocket fan-out. Chat, presence, multiplayer. Uncapped on Pro.'],
-  ['Stripe Subscriptions', 'Checkout, billing portal, webhooks. Platform handles all payment flows.'],
+  ['Stripe Payments', 'Checkout and webhooks for what your app sells. Platform fee is 10% per transaction; you keep the rest.'],
   ['Per-user KV + Counters', 'User storage + shared atomic counters for votes, views, leaderboards.'],
   ['File Storage (R2)', 'Upload images, videos, documents. 50 MB per file. SDK: app.storage.upload().'],
   ['Maps + Geocoding + Routing', 'Geocode addresses, driving directions, embed maps. OpenStreetMap powered, no Google keys.'],
   ['Push Notifications', 'Web Push via VAPID. Subscribe users, send targeted or broadcast pushes.'],
   ['SMS', 'Twilio-backed text messages. Send reminders, confirmations, broadcasts. Creator-only.'],
   ['Server-side AI', 'Workers AI text generation, chat, and embeddings. Two model tiers, free during the trial.'],
-  ['ProShell + Hooks', 'Platform auth gate + subscription wall. ProShell or hooks — you control the UI.'],
+  ['ProShell + Hooks', 'Platform auth gate and app shell. ProShell or hooks — you control the UI.'],
 ];
 
 const featuresHtml = platformFeatures

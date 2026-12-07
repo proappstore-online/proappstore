@@ -11,7 +11,9 @@ See https://proappstore.online/skills.md for platform skills.
 
 ## What is ProAppStore?
 
-The paid counterpart to FreeAppStore. Premium web apps with subscriptions, real-time collaboration, AI features, and Stripe-powered billing. One SDK, one import — everything FreeAppStore has, plus subscription management and license keys.
+The paid counterpart to FreeAppStore. Premium web apps with real-time collaboration, AI features, and Stripe-powered payments. One SDK, one import — everything FreeAppStore has, plus a per-app database, payments and license keys.
+
+**Business model: transactions only.** There is no ProAppStore subscription. Apps are free to use. The platform takes a **10% fee on each transaction** processed through a PAS app (Stripe Connect) and the creator receives the rest. There is no subscription pool and no usage-proportional payout.
 
 - **Store**: https://proappstore.online
 - **Docs**: https://docs.proappstore.online/
@@ -105,10 +107,8 @@ video.publish(stream); video.unpublish(); video.leave()
 // Secret-injecting API proxy
 const res = await app.proxy.fetch('api.example.com/v1/data')
 
-// Subscription (Stripe)
-const sub = await app.subscription.status()
-await app.subscription.openCheckout({ priceId, successUrl, cancelUrl })
-await app.subscription.openPortal(returnUrl)
+// Platform subscriptions are being removed (proappstore-online/platform#719): do not build on app.subscription.
+// Take payment for what your app sells with app.billing below; the platform fee is 10% per transaction.
 
 // App products (what YOUR app sells, declared in mcp.json `billing`; see platform docs/app-billing.md). Every call is the signed-in user's own.
 const products = await app.billing.products()   // → BillingProduct[] { key, name, amount, currency, modes, interval, graceDays, subject }; 403 until an admin enables billing for the app
@@ -231,7 +231,7 @@ Hooks give apps full control over their UI. Import from `@proappstore/sdk/hooks`
 
 ```tsx
 import { initPro } from '@proappstore/sdk'
-import { useProAuth, useProSubscription, useProGate } from '@proappstore/sdk/hooks'
+import { useProAuth, useProGate } from '@proappstore/sdk/hooks'
 
 const app = initPro({ appId: 'my-app' })
 
@@ -243,28 +243,20 @@ function App() {
   return <p>Welcome, {user.name}!</p>
 }
 
-// useProSubscription — subscription state
-function Billing() {
-  const { isPro, upgrade, manageBilling } = useProSubscription(app)
-  if (!isPro) return <button onClick={() => upgrade()}>Upgrade</button>
-  return <button onClick={manageBilling}>Manage billing</button>
-}
-
-// useProGate — combined auth + subscription gate
+// useProGate — auth gate (always pass allowFree: true; apps are free to use)
 function GatedApp() {
-  const { gate, user, signIn, upgrade } = useProGate(app, { allowFree: true })
+  const { gate, user, signIn } = useProGate(app, { allowFree: true })
   if (gate === 'loading') return <p>Loading...</p>
   if (gate === 'signed-out') return <button onClick={signIn}>Sign in</button>
-  if (gate === 'no-subscription') return <button onClick={() => upgrade()}>Upgrade</button>
   return <p>Welcome, {user?.name}!</p>
 }
 ```
 
-Gate states: `'loading'` | `'signed-out'` | `'no-subscription'` | `'ready'`
+Gate states: `'loading'` | `'signed-out'` | `'ready'`. The legacy `'no-subscription'` state and `useProSubscription` go away with platform subscriptions (platform#719); never show an upgrade or subscribe prompt.
 
 ### App UI Components (`@proappstore/sdk/ui`)
 
-**Pro apps MUST use the SDK components for auth, profile, and subscription UI.** The SDK components enforce brand consistency and handle the full lifecycle.
+**Pro apps MUST use the SDK components for auth and profile UI.** The SDK components enforce brand consistency and handle the full lifecycle.
 
 #### ProShell — app wrapper with optional custom chrome
 
@@ -305,7 +297,7 @@ Use the default ProShell for simple apps that do not need app-level navigation. 
 </ProShell>
 ```
 
-For apps that own all chrome, use `<ProShell app={app} hideTopbar hideFooter>` to keep the auth/subscription gates, or use hooks plus SDK UI primitives for a fully custom layout.
+For apps that own all chrome, use `<ProShell app={app} hideTopbar hideFooter>` to keep the auth gate, or use hooks plus SDK UI primitives for a fully custom layout.
 
 #### Individual components
 
@@ -319,11 +311,8 @@ import {
   TextSizeToggle,   // A/A+/A-, cycles default→large→small text
   ProBadge,         // Purple "PRO" badge (sm/md/lg)
   ProfileMenu,      // Avatar dropdown: badge, billing, theme, sign out, delete
-  SubscriptionStatus, // Inline: PRO badge or "Free plan [Upgrade]"
-  UpgradeCard,      // Styled upgrade CTA card with features list
-  BillingButton,    // Opens Stripe billing portal (primary/secondary/ghost)
-  GateScreen,       // Loading / sign-in / upgrade screens
-  ProProfilePage,   // Full settings: subscription, billing, theme, danger zone
+  GateScreen,       // Loading / sign-in screens
+  ProProfilePage,   // Full settings: theme, danger zone
 } from '@proappstore/sdk/ui'
 
 // Avatar
@@ -335,17 +324,8 @@ import {
 // Theme toggle (no props needed)
 <ThemeToggle />
 
-// Profile menu with billing
+// Profile menu
 <ProfileMenu app={app} showThemeToggle showBilling />
-
-// Inline subscription status
-<SubscriptionStatus app={app} />
-
-// Upgrade prompt card
-<UpgradeCard app={app} title="Go Pro" priceLabel="Free during the trial" features={['Cloud sync', 'AI', 'Support']} />
-
-// Billing portal button
-<BillingButton app={app} variant="secondary" />
 
 // Gate screen (use with useProGate)
 const { gate } = useProGate(app)
@@ -436,10 +416,10 @@ const { permission, isSubscribed, subscribe, unsubscribe, loading } = useProNoti
 
 ```
 @proappstore/sdk          → initPro, ProAppStore, TenantScope, Email, Webhooks, types
-@proappstore/sdk/hooks    → useProAuth, useProSubscription, useProGate, useProNotifications, useTheme
+@proappstore/sdk/hooks    → useProAuth, useProGate, useProNotifications, useTheme
 @proappstore/sdk/shell    → ProShell
 @proappstore/sdk/ui       → Avatar, SignInButton, ThemeToggle, TextSizeToggle, ProBadge, ProfileMenu,
-                            SubscriptionStatus, UpgradeCard, BillingButton, GateScreen, ProProfilePage
+                            GateScreen, ProProfilePage
 ```
 
 Full UI component docs: https://docs.proappstore.online/ui/
@@ -454,7 +434,7 @@ Full UI component docs: https://docs.proappstore.online/ui/
 | KV storage limit | 1MB/user | 10MB/user |
 | Per-app SQL database | No (use collections) | Yes (full D1, custom schema) |
 | Real-time rooms | 5 rooms, 50 user-hours/day | Uncapped rooms (32 peers/room, 4KB/msg, 100 msg/s/peer) |
-| Subscriptions (Stripe) | No | Yes |
+| Payments for what your app sells (Stripe Connect, 10% platform fee) | No | Yes |
 | File storage (R2) | No | Yes (images, videos, 50MB/file) |
 | Maps + geocoding + routing | No | Yes (OpenStreetMap, no Google keys) |
 | Push notifications | No | Yes (Web Push, VAPID) |
@@ -600,7 +580,7 @@ Platform monorepo packages:
 |---------|-----|---------|
 | `packages/sdk` | `@proappstore/sdk` | Full platform SDK |
 | `packages/cli` | `@proappstore/cli` | CLI for publishing |
-| `packages/backend` | private | CF Worker — Stripe, subscriptions, licenses |
+| `packages/backend` | private | CF Worker — Stripe payments, licenses |
 
 ---
 
@@ -740,9 +720,9 @@ my-app/
 ## Platform Rules
 
 1. **One SDK import.** Use `@proappstore/sdk` — it includes all platform features.
-2. **ProShell or SDK components.** Use `<ProShell>` or individual `@proappstore/sdk/ui` components for auth/subscription UI. If an app needs primary navigation, use `renderTopbar` or `hideTopbar`; do not stack a second navbar below the default shell. No custom sign-in buttons.
+2. **ProShell or SDK components.** Use `<ProShell>` or individual `@proappstore/sdk/ui` components for auth and profile UI. If an app needs primary navigation, use `renderTopbar` or `hideTopbar`; do not stack a second navbar below the default shell. No custom sign-in buttons.
 3. **No inline secrets.** Use `app.proxy.fetch()` for third-party APIs — it injects keys server-side.
-4. **No in-app payments for now.** ProAppStore is free during the trial and no subscription is needed. Paid plans set by apps may come later.
+4. **Monetise only through transactions.** There is no subscription. Apps are free to use; if your app sells something, take payment with `app.billing` so the platform handles it. The platform takes a 10% fee on each transaction (Stripe Connect) and you receive the rest. Do not add your own checkout that bypasses the platform, in-app upgrade prompts or hidden paywalls.
 5. **Mobile-first.** Test at 375px width. Touch targets ≥ 44px. No horizontal scroll.
 6. **Styling: Tailwind 4 utilities on PAS tokens** (ADR-011), in this order: (1) components for anything that repeats (`@proappstore/sdk/ui`, or app-local components); (2) Tailwind utilities on token colours (`text-ink bg-panel border-line`) written in the component's `className`; (3) `web/src/index.css` holds only `@import "tailwindcss"`, `@source`, the token blocks, `@theme` and `@layer base`/`@layer components` — no unlayered rules, no feature classes, no hex outside the token blocks. Your palette lives in the **values** of the tokens (`--accent: #d86f4d`); migrating to this model changes how tokens are used, never what they are set to.
 
@@ -775,7 +755,7 @@ my-app/
 - **Do NOT import `@freeappstore/sdk` directly.** `@proappstore/sdk` includes everything.
 - **Do NOT build custom auth logic.** Use SDK components/hooks (`ProShell`, `ProfileMenu`, `SignInButton`, `useProAuth`). Custom app navigation is fine when it reuses SDK account controls.
 - **Do NOT add tracking.** No GA, no pixels, no third-party analytics.
-- **Do NOT gate features behind payments.** ProAppStore is free during the trial.
+- **Do NOT gate features behind a subscription or upgrade.** Apps are free to use; charge only for discrete things the app sells, through `app.billing`.
 
 ---
 
@@ -829,7 +809,7 @@ Create a project with `create_app`, describe what you want via `chat_agent`, and
 
 ---
 
-Platform tools: `list_apps`, `deploy_status`, `app_info`, `platform_guide`, `sdk_reference` (18 feature sections: auth, db, storage, maps, AI, subscriptions, rooms, hooks, UI, recipes, design_system, etc.), `list_app_tools` / `call_app_tool` (one app's registered tools, from the shared endpoint), and `recipe` (19 pre-built code patterns).
+Platform tools: `list_apps`, `deploy_status`, `app_info`, `platform_guide`, `sdk_reference` (18 feature sections: auth, db, storage, maps, AI, billing, rooms, hooks, UI, recipes, design_system, etc.), `list_app_tools` / `call_app_tool` (one app's registered tools, from the shared endpoint), and `recipe` (19 pre-built code patterns).
 
 ### Drive the Agent Teams loop over MCP
 

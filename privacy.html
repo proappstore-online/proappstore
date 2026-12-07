@@ -69,7 +69,7 @@
       <p>When you use Pro apps, we store:</p>
       <ul>
         <li>Data you explicitly save in your apps (KV entries, database rows, uploaded files)</li>
-        <li>Subscription status and Stripe customer ID (for billing)</li>
+        <li>Stripe customer ID and purchase records (for payments you make in apps)</li>
         <li>Per-(app, day) usage counts: session-minutes spent in each app and API calls made on your behalf. Used for platform operations and future creator reporting. See <a href="#usage-analytics">Usage analytics</a>.</li>
       </ul>
 
@@ -85,7 +85,7 @@
       <ul>
         <li><strong>Authentication</strong> — Your GitHub or Google identity lets you sign in across apps. Signing in with Google requests only your basic identity; connecting Google Calendar and Meet is a separate permission step.</li>
         <li><strong>App data</strong> — Your KV entries, database rows, and files are stored so your apps work. Each app's data is isolated.</li>
-        <li><strong>Billing</strong> — Stripe handles payment processing. We store your Stripe customer ID to manage your subscription.</li>
+        <li><strong>Billing</strong> — Stripe handles payment processing. We store your Stripe customer ID and purchase records so the payments you make in apps can be processed and refunded.</li>
         <li><strong>Usage reporting</strong> — Coarse usage counts (session-minutes, API calls per app per day) help operate the platform and may support creator reporting. See below.</li>
       </ul>
 

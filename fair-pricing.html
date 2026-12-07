@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fair pricing & shared rewards — ProAppStore</title>
-  <meta name="description" content="A proposed cost-based payment formula: pay for intentional use, see every allocation, and reward founders, contributors, and direct promoters." />
+  <title>Pricing model: 10% on transactions — ProAppStore</title>
+  <meta name="description" content="ProAppStore has no subscription. Apps are free to use; the platform takes a 10% fee on each transaction and the creator receives the rest." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Fair pricing & shared rewards — ProAppStore" />
-  <meta property="og:description" content="Explore our proposed usage pricing formula and shared rewards calculator." />
+  <meta property="og:title" content="Pricing model: 10% on transactions — ProAppStore" />
+  <meta property="og:description" content="No subscription. A 10% platform fee on each transaction; creators receive the rest." />
   <meta property="og:url" content="https://proappstore.online/fair-pricing" />
   <meta property="og:image" content="https://proappstore.online/og-image.png?v=2026-11-18" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -55,107 +55,74 @@
 
   <main class="container fair-page" id="main">
     <section class="fair-hero">
-      <span class="fair-eyebrow">OPEN PRICING PROPOSAL · VERSION 2 · 6 NOVEMBER 2026</span>
-      <h1>Pay for what you use.<br>Share in what you build.</h1>
-      <p class="fair-lead">Real costs. A visible reward pool. A share for the people who make each app possible.</p>
-      <p class="fair-status"><strong>Proposed model, not live billing.</strong> These are proposed launch defaults selected through a founder-authored app charter, not a promise of current charges or payouts. The <a href="/pricing">current $5/month platform subscription</a> remains in effect. Moving to this model requires a working meter, an auditable ledger, and explicit customer acceptance.</p>
-      <div class="fair-principles"><span>No intentional use → $0</span><span>A spending limit you choose</span><span>Every allocation explained</span></div>
+      <span class="fair-eyebrow">PRICING MODEL · 7 DECEMBER 2026</span>
+      <h1>Free to use.<br>10% when you sell.</h1>
+      <p class="fair-lead">No subscription. ProAppStore earns only when a creator does.</p>
+      <p class="fair-status"><strong>The model.</strong> Apps are free to use. The platform takes a 10% fee on each transaction processed through a ProAppStore app, using Stripe Connect, and the creator receives the rest. There is no subscription, no revenue pool and no usage-based payout. Checkout is switched on per app, so an app sells only once billing has been enabled for it.</p>
+      <div class="fair-principles"><span>No subscription</span><span>10% of each transaction</span><span>Creator receives the rest</span></div>
       <a class="hero-btn" href="#calculator">Try the numbers ↓</a>
       <div class="fair-toc" role="navigation" aria-label="Related guides"><a href="/dating-economics">Dating: launch to 1 million users</a><a href="/ownership">Founder-defined rules, ownership &amp; buyouts</a></div>
     </section>
 
     <section class="fair-section" aria-labelledby="formula-title">
-      <span class="fair-eyebrow">01 / THE FORMULA</span><h2 id="formula-title">Your cost share + your benefit share.</h2>
-      <p>Calculate each app separately for one calendar month, then combine the results into one platform statement. All examples use US dollars, before any applicable tax.</p>
-      <div class="fair-formula"><p>C = S + Σ dᵢ &nbsp; · &nbsp; R = m × C &nbsp; · &nbsp; wᵢ = bᵢ / Σ b</p><p><strong>Quoted chargeᵢ = dᵢ + wᵢ × S + wᵢ × R</strong></p><p>Charge before rebatesᵢ = min(quoted chargeᵢ, agreed capᵢ)</p></div>
+      <span class="fair-eyebrow">01 / THE RULE</span><h2 id="formula-title">One fee, on the transaction.</h2>
+      <p>Every other price on ProAppStore is set by the app that sells it. The platform has one fee. All examples use US dollars, before any applicable tax.</p>
+      <div class="fair-formula"><p>Platform fee = 10% × transaction amount</p><p><strong>Creator receives = transaction amount − platform fee</strong></p></div>
       <dl class="fair-definitions">
-        <div><dt>dᵢ · Your direct cost</dt><dd>Verified, attributable service costs from your intentional activity: database work, storage operations, or an explicitly requested AI task.</dd></div>
-        <div><dt>S · Shared operating cost</dt><dd>The app’s approved share of hosting and shared services, after provider credits. Shared invoices are allocated once using a published usage rule, never charged in full to every app.</dd></div>
-        <div><dt>bᵢ · Benefit units</dt><dd>A published proxy for useful activity. Launch default: one unit per UTC day with at least one qualifying, intentional foreground action; at most one per day. Inactivity, background jobs, notifications, and open tabs earn zero.</dd></div>
-        <div><dt>wᵢ · Your relative share</dt><dd>Your benefit units divided by everyone’s eligible benefit units in that app. Include sponsored and capped participants before applying discounts so their shortfall is not shifted to others.</dd></div>
-        <div><dt>R · Reward pool</dt><dd>Proposed default m = 1: rewards equal 100% of operating cost. Before caps and rebates, users collectively fund 2 × C: half costs, half rewards. This is a 100% markup on cost, not a 100% profit margin.</dd></div>
+        <div><dt>Transaction</dt><dd>A payment a buyer makes through an app’s checkout for something the app sells: a product, a booking, a one-off purchase or a renewing term.</dd></div>
+        <div><dt>Platform fee</dt><dd>10% of the transaction amount. It pays for hosting, payments, the store and its support. It is the platform’s only revenue.</dd></div>
+        <div><dt>Creator</dt><dd>The owner of the app. The creator receives the rest of every transaction through Stripe Connect.</dd></div>
+        <div><dt>Not charged</dt><dd>No monthly or yearly subscription, no listing fee, no per-user fee and no metering of how much an app is used. An app that makes no sales costs its creator nothing.</dd></div>
       </dl>
-      <p><strong>Benefit is not objectively measurable.</strong> Active days are an understandable starting proxy, not a claim that we know someone’s happiness, income, or relationship success. Each app must publish its qualifying actions before charging. For dating, this could be an intentional browse, like, or message action; message content is not scored.</p>
-      <p><strong>Zero use means zero charge.</strong> If bᵢ = 0, that person’s charge is zero. Their dormant storage and unsolicited background work are sponsor-funded, outside C. If nobody uses the app, all costs are sponsor-funded and there is no user-funded reward pool. A free launch is an explicit subsidy with a published budget, not a debt to recover from future users.</p>
+      <p><strong>Using an app is free.</strong> Nobody pays ProAppStore to open, sign in to or use an app. A buyer pays only for what an app sells, and sees the price before they pay.</p>
     </section>
 
     <section class="fair-section" aria-labelledby="split-title">
-      <span class="fair-eyebrow">02 / WHERE THE MONEY GOES</span><h2 id="split-title">One pool. Three visible shares.</h2>
-      <p>These percentages apply to the reward portion actually collected, after caps, refunds and settlement—not to gross revenue. Operating costs are reimbursed separately.</p>
-      <div class="fair-split" role="img" aria-label="Reward pool: 10 percent platform, 10 percent app founders, 80 percent shared by developers and promoters"><span>10%</span><span>10%</span><span>80%</span></div>
-      <div class="fair-cards">
-        <article><strong>10%</strong><h3>Platform commission</h3><p>Funds platform stewardship and operating margin. This is the platform’s only reward share; costs cannot also hide a commission.</p></article>
-        <article><strong>10%</strong><h3>App founders</h3><p>Recognizes creating and launching the app. Named founders and their fixed split are published. This share continues while this policy is in effect; it is not an ownership stake.</p></article>
-        <article><strong>80%</strong><h3>Developers &amp; promoters</h3><p>Shared rewards for the people who build, improve, maintain, and bring real users to the app.</p></article>
+      <span class="fair-eyebrow">02 / WHERE THE MONEY GOES</span><h2 id="split-title">Two visible shares.</h2>
+      <p>These percentages apply to the amount of each transaction.</p>
+      <div class="fair-split fair-split-two" role="img" aria-label="Each transaction: 10 percent platform fee, 90 percent to the creator"><span>10%</span><span>90%</span></div>
+      <div class="fair-cards fair-cards-two">
+        <article><strong>10%</strong><h3>Platform fee</h3><p>Funds hosting, payments, the store and platform stewardship.</p></article>
+        <article><strong>90%</strong><h3>Creator</h3><p>Paid to the app’s creator. Any sharing with collaborators or promoters is the creator’s own agreement and comes out of this share.</p></article>
       </div>
-      <p>With $100 of costs and 1,000 equally active users with equal direct costs, the uncapped charge is <strong>$0.20 each</strong>. If all rewards are eligible, the $200 collected funds $100 of costs, $10 for the platform, $10 for founders, and $80 shared by developers and promoters.</p>
-      <p>If a reward has no eligible recipient, that share is rebated to the users who funded it. It is never silently absorbed by the platform or another pool. The 80% pool is shared by eligible contributors across the app, including developers and promoters. An individual user having no referrer does not trigger a rebate; if the entire shared pool has no eligible recipients, its 80% is rebated.</p>
+      <p>On a $20 sale, the platform fee is <strong>$2.00</strong> and the creator receives <strong>$18.00</strong>.</p>
+      <p>Stripe charges its own card-processing fee. It appears separately in the creator’s sales ledger and is not part of the 10%.</p>
     </section>
 
     <section class="fair-section fair-calculator" id="calculator" aria-labelledby="calculator-title">
-      <span class="fair-eyebrow">03 / TRY THE NUMBERS</span><h2 id="calculator-title">See your proposed monthly share.</h2>
-      <p>A simplified single-app model: direct costs are equal per active person; benefit units vary. Real statements would use each person’s measured direct costs. The other users’ average excludes you. Development and promotion weights below are illustrative aggregate weights after contribution scoring, not fixed percentages. A person working in both roles is counted once, with their work attributed to the relevant role.</p>
-      <noscript><p>The calculator needs JavaScript. The worked example above and complete formula remain available without it.</p></noscript>
+      <span class="fair-eyebrow">03 / TRY THE NUMBERS</span><h2 id="calculator-title">See the split on your sales.</h2>
+      <p>Enter a sale price and how many sales an app makes in a month. This calculator is for explanation only and does not charge anyone.</p>
+      <noscript><p>The calculator needs JavaScript. The rule and worked example above remain available without it.</p></noscript>
       <form id="fair-calculator" class="fair-fields">
-        <label>Total direct costs ($)<input name="direct" type="number" min="0" max="1000000" step="0.01" value="60" required></label>
-        <label>Shared costs ($)<input name="shared" type="number" min="0" max="1000000" step="0.01" value="40" required></label>
-        <label>Other active users<input name="others" type="number" min="0" max="10000000" step="1" value="999" required></label>
-        <label>Others’ average active days<input name="average" type="number" min="1" max="31" step="0.1" value="10" required></label>
-        <label>Your active days<input name="days" type="number" min="0" max="31" step="1" value="10" required></label>
-        <label>Your agreed monthly cap ($)<input name="cap" type="number" min="0" max="1000000" step="0.01" value="5" required></label>
-        <label>Development contribution weight<input name="devWeight" type="number" min="0" max="1000000" step="0.01" value="1" required></label>
-        <label>Promotion contribution weight<input name="promoWeight" type="number" min="0" max="1000000" step="0.01" value="1" required></label>
+        <label>Price of one sale ($)<input name="amount" type="number" min="0" max="1000000" step="0.01" value="20" required></label>
+        <label>Sales in the month<input name="count" type="number" min="0" max="10000000" step="1" value="100" required></label>
       </form>
       <p id="fair-error" role="alert"></p>
       <div id="fair-results" aria-live="polite" aria-atomic="true">
-        <div class="fair-total"><span>Your payment after rebate</span><strong id="fair-total">$0.20</strong><span id="fair-share">10 of 10,000 benefit units · 0.10% share</span></div>
+        <div class="fair-total"><span>Creator receives</span><strong id="fair-creator">$1,800.00</strong><span id="fair-share">90% of $2,000.00 in sales</span></div>
         <dl class="fair-ledger">
-          <div><dt>Operating costs funded</dt><dd id="fair-cost">$0.1000</dd></div>
-          <div><dt>Platform commission</dt><dd id="fair-platform">$0.0100</dd></div>
-          <div><dt>App founder reward</dt><dd id="fair-founder">$0.0100</dd></div>
-          <div><dt>Development share of the 80% pool</dt><dd id="fair-team">$0.0400</dd></div>
-          <div><dt>Promotion share of the 80% pool</dt><dd id="fair-promoter">$0.0400</dd></div>
-          <div><dt>Rebate already deducted</dt><dd id="fair-rebate">$0.0000</dd></div>
-          <div><dt>Sponsor-funded cost shortfall</dt><dd id="fair-shortfall">$0.0000</dd></div>
+          <div><dt>Total sales</dt><dd id="fair-gross">$2,000.00</dd></div>
+          <div><dt>Platform fee (10%)</dt><dd id="fair-platform">$200.00</dd></div>
+          <div><dt>Platform fee on one sale</dt><dd id="fair-unit-platform">$2.00</dd></div>
+          <div><dt>Creator receives from one sale</dt><dd id="fair-unit-creator">$18.00</dd></div>
         </dl>
-        <p class="fair-small">Assumes eligible founders. Set both contribution weights to zero to see the shared-pool rebate. Allocations show four decimals for explanation; a real ledger retains precision, aggregates monthly, and rounds once with a disclosed remainder rule. This calculator does not charge you.</p>
+        <p class="fair-small">Totals are rounded to the cent. Stripe’s own card-processing fee and any applicable tax are not included.</p>
       </div>
-    </section>
-
-    <section class="fair-section" aria-labelledby="contributor-title">
-      <span class="fair-eyebrow">04 / REWARD USEFUL WORK</span><h2 id="contributor-title">One contribution pool for building and growing.</h2>
-      <p>Paying directly per raw line encourages bloated code and penalizes a small, excellent fix. We include code volume as a limited signal alongside reviewed contribution points for development, non-code work, and verified direct promotion.</p>
-      <div class="fair-formula"><p>Contributor weightⱼ = 0.75 × (Pⱼ / Σ P) + 0.25 × (√Lⱼ / Σ √L)</p><p><strong>Contributor rewardⱼ = 80% × collected reward pool × weightⱼ</strong></p></div>
-      <p><strong>Pⱼ</strong> combines accepted work points from the trailing 12 months with qualified referral points for the current statement month. For development and other reviewed work, each work item gets a public scope and a reviewer-agreed score before work begins: 1 for a small bounded improvement, 3 for a substantial fix or feature, 5 for a major milestone. Completion evidence is required. Non-code work uses the same scale. Work cannot be split into artificial tickets to increase points. Proposed promotion scoring: one point per distinct directly referred user with qualifying activity and a settled positive payment in the statement month, during their first 12 months. Referral points are recalculated each month, not accumulated again over the trailing year. Both roles enter the same points denominator. This starting calibration must be validated and published before launch; point units are a policy choice, not an objective measure of value.</p>
-      <p><strong>Lⱼ</strong> is eligible changed lines from accepted work in the same window: additions plus useful deletions, excluding generated code, vendored files, lockfiles, formatting-only changes, duplicates, and reverted work. A replacement counts once, not once for deletion and again for addition. Squashed diffs and semantic review prevent repeated churn from earning credit. AI-generated volume alone earns no lines credit; reviewed integration, tests and outcomes can earn points.</p>
-      <p>The sums include all eligible developers, other contributors, and promoters. A promoter can earn points without writing code. There is no fixed developer/promoter split; it follows the combined weights. The square root reduces the advantage of volume. If the only two contributors have equal points but 900 versus 100 eligible lines, their shares are <strong>56.25% and 43.75%</strong>, not 90% and 10%. If no eligible lines exist, points receive 100% of the weight. Only people with accepted points can receive weight, including code weight. If there are no accepted points, the entire 80% shared pool is rebated. For example, aggregate final weights of 3 for development and 1 for promotion divide an $80 pool into $60 and $20; equal weights divide it into $40 each.</p>
-      <p>Named reviewers cannot approve their own rewards. Co-authors agree the point and line split once, before acceptance. Founders can also earn contributor rewards for distinct accepted work; all roles are disclosed. The same expense or work item cannot be reimbursed as a direct cost and rewarded again as a contribution.</p>
-    </section>
-
-    <section class="fair-section" aria-labelledby="referral-title">
-      <span class="fair-eyebrow">05 / REWARD REAL INTRODUCTIONS</span><h2 id="referral-title">A direct referral, not a recruitment chain.</h2>
-      <p><strong>Promoter reward = 80% × collected reward pool × the promoter’s contribution weight.</strong> Promotion earns points in the same pool as development, rather than a fixed commission on one user’s payment. One direct promoter per user per app, confirmed by that user before their first qualifying use. Attribution lasts 12 months from that first use; it cannot be restarted with another account.</p>
-      <p>Sign-ups alone earn nothing. Payments start only after genuine activity produces a settled payment. No self-referrals, duplicate identities, bots, unsolicited bulk invitations, or rewards on someone else’s recruits. Refunds remove the related referral points and require the affected monthly allocation to be recalculated and corrected before settlement. Users without a referrer still support the shared contribution pool; no personal referral rebate applies. After 12 months, that referral no longer earns promotion points.</p>
-      <p>Promoters must disclose their reward relationship when sharing an invitation. Personal identities and private activity are not published in the public ledger.</p>
     </section>
 
     <section class="fair-section" aria-labelledby="guardrails-title">
-      <span class="fair-eyebrow">06 / MAKE FAIRNESS CHECKABLE</span><h2 id="guardrails-title">Rules that make the formula accountable.</h2>
+      <span class="fair-eyebrow">04 / MAKE IT CHECKABLE</span><h2 id="guardrails-title">Rules that keep the fee honest.</h2>
       <div class="fair-rules">
-        <article><h3>Caps are real</h3><p>When a cap reduces a charge, cost and reward components shrink by the same factor. Sponsors cover any cost shortfall; uncollected rewards are not owed. No shortfall is redistributed to other users. Across apps, agreed app budgets must fit inside the user’s platform-wide cap.</p></article>
-        <article><h3>No surprise price changes</h3><p>Show the approved cost categories, benefit rule, reward multiplier, founder split, referral terms, estimate, and maximum before enrollment. Policy changes apply prospectively with acceptance, never retroactively. Pause additional paid activity before its budget is exhausted; account access and data export remain available.</p></article>
-        <article><h3>Real costs, counted once</h3><p>Use net provider invoices and verifiable attribution. Exclude waste, abuse, avoidable idle connections, unapproved expenses, and charges already reimbursed elsewhere. Payment processing is absorbed by the platform’s commission; any applicable tax is itemized separately and included in the approved payment ceiling.</p></article>
-        <article><h3>Receipts for everyone</h3><p>The proposed monthly statement shows your direct cost, benefit units, denominator, shared costs, credits, cap, rebates, and every reward allocation. Publish aggregate costs and reward totals with a versioned policy and contribution register. Provider evidence is redacted where needed; private user activity stays private.</p></article>
-        <article><h3>Reconcile before paying out</h3><p>Server-verified events use unique IDs to prevent duplicate billing. Finalize invoices and payments before rewards settle. Refunds reverse the original allocations. Record sub-cent credits and fractional allocations rather than charging a minimum for unused apps. Never present estimated earnings as money already owed.</p></article>
-        <article><h3>A way to challenge the result</h3><p>Users and contributors get 30 days after a statement to dispute attribution, costs, or points with evidence. A reviewer without a financial interest decides, logs the reason, and issues a correction. Hold disputed rewards until resolved. The reviewer and appeal process are defined in the accepted <a href="/ownership">app charter</a>; the platform enforces that process rather than deciding business disputes on its own. This workflow must exist before the model launches.</p></article>
+        <article><h3>No fee without a sale</h3><p>The platform earns nothing from an app until a buyer pays for something. Signing in, browsing and using an app generate no charge and no fee.</p></article>
+        <article><h3>Prices are shown first</h3><p>An app’s price is shown on its page and at checkout before the buyer pays. The platform’s 10% comes out of that price; it is never added on top.</p></article>
+        <article><h3>Sell through the platform</h3><p>Apps take payment with the platform’s checkout so the fee and payout are handled in one place. Apps must not add a separate checkout that bypasses it, upgrade prompts, or hidden paywalls.</p></article>
+        <article><h3>Receipts for creators</h3><p>Creators see a sales ledger with gross amount, refunds, Stripe’s fee and net for every purchase. Buyers never see other buyers’ purchases.</p></article>
       </div>
     </section>
 
-    <section class="fair-section fair-bottom" aria-labelledby="limits-title"><h2 id="limits-title">Transparent by design. Open to improvement.</h2>
-      <p>No formula can prove that it is the fairest for every person. This proposal makes its assumptions visible and its arithmetic reproducible.</p>
-      <p>Cost-based rewards also have a limit: an efficient, nearly free app generates a small reward pool, even if it is valuable. At zero cost, this formula generates zero user-funded rewards. Grants or voluntary support could fund more work, but any different reward basis must be published and accepted separately. Spending more must never become a route to bigger rewards.</p>
-      <p><strong>Before launch:</strong> measure costs in a shadow-billing trial, test the benefit proxy, implement caps and sponsor budgets, validate contributor and referral attribution, and reconcile sample statements. Billing and payouts do not change merely because this page exists.</p>
-      <a href="/pricing">See current pricing →</a>
+    <section class="fair-section fair-bottom" aria-labelledby="limits-title"><h2 id="limits-title">Simple on purpose.</h2>
+      <p>The platform and its creators earn together: when an app does well, both do. There is no pool to split and no usage to measure, so the platform has no reason to track what people do inside an app.</p>
+      <a href="/pricing">See pricing →</a>
     </section>
   </main>
   <footer>
@@ -175,7 +142,7 @@
         <a href="/roadmap">Roadmap</a>
         <a href="/app/">Console</a>
         <a href="/pricing">Pricing</a>
-        <a href="/fair-pricing">Fair pricing proposal</a>
+        <a href="/fair-pricing">Transaction fee</a>
         <a href="/dating-economics">Dating growth example</a>
         <a href="/ownership">Ownership &amp; rules</a>
         <a href="/privacy">Privacy</a>
