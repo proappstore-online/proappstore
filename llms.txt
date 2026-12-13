@@ -37,7 +37,7 @@
 - [Roadmap](https://proappstore.online/roadmap): Upcoming features and platform direction.
 - [Dashboard](https://dashboard.proappstore.online/): User account management.
 - [Console](https://console.proappstore.online/): Creator admin portal for managing apps.
-- [Platform Source](https://github.com/proappstore-online/platform): SDK, CLI, compliance, and backend source code.
+- [Skills plugin and support](https://github.com/proappstore-online/skills): install the ProAppStore plugin in an AI client, or ask a question.
 
 ## Optional
 

@@ -64,4 +64,4 @@ platform-level account deletion described in the
 Questions about this app's privacy practices: {{CONTACT}}.
 
 Questions about platform-wide privacy: [open an issue on
-GitHub](https://github.com/proappstore-online/platform/issues).
+GitHub](https://github.com/proappstore-online/skills/issues).

@@ -67,7 +67,7 @@ test('committed public files carry no developer names, avatars, profile links or
       for (const m of text.matchAll(/(?<![\w.-])github\.com\/([\w.-]+)/g)) {
         assert.equal(m[1], 'proappstore-online', `${rel} links to GitHub profile or repo owner ${m[1]}`);
       }
-      assert.ok(!/github\.com\/proappstore-online\/(?!platform\b)[\w.-]+/.test(text), `${rel} links to an app repo`);
+      assert.ok(!/github\.com\/proappstore-online\/(?!skills\b)[\w.-]+/.test(text), `${rel} links to an app repo`);
     }
   }
   for (const f of files(path.join(ROOT, 'apps'))) {
