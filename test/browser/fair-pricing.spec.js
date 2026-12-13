@@ -1,9 +1,9 @@
 const { test, expect } = require('@playwright/test');
 const baseURL = process.env.PAS_FAIR_BASE_URL || 'http://127.0.0.1:4173';
 
-test('pricing model states the 10 percent transaction fee and updates the split', async ({ page }) => {
+test('pricing model states the 10 percent fee and updates the split', async ({ page }) => {
   await page.goto(baseURL + '/fair-pricing');
-  await expect(page.getByText('No subscription', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('No platform subscription', { exact: true }).first()).toBeVisible();
   await expect(page.locator('#fair-creator')).toHaveText('$1,800.00');
   await expect(page.locator('#fair-platform')).toHaveText('$200.00');
   await page.locator('[name=amount]').fill('9.99');

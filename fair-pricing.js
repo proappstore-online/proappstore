@@ -1,4 +1,4 @@
-/* Educational calculator only: no billing or tracking. Platform fee is 10% of each transaction. */
+/* Educational calculator only: no billing or tracking. Platform fee is 10% of what the app earns. */
 (function () {
   'use strict';
   const FEE_RATE = 0.10;
@@ -34,7 +34,7 @@
     error.textContent = '';
     results.hidden = false;
     document.getElementById('fair-creator').textContent = money.format(result.creator);
-    document.getElementById('fair-share').textContent = '90% of ' + money.format(result.gross) + ' in sales';
+    document.getElementById('fair-share').textContent = '90% of ' + money.format(result.gross) + ' earned';
     document.getElementById('fair-gross').textContent = money.format(result.gross);
     document.getElementById('fair-platform').textContent = money.format(result.platform);
     document.getElementById('fair-unit-platform').textContent = money.format(result.unitPlatform);

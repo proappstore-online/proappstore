@@ -13,7 +13,7 @@ See https://proappstore.online/skills.md for platform skills.
 
 The paid counterpart to FreeAppStore. Premium web apps with real-time collaboration, AI features, and Stripe-powered payments. One SDK, one import — everything FreeAppStore has, plus a per-app database, payments and license keys.
 
-**Business model: transactions only.** There is no ProAppStore subscription. Apps are free to use. The platform takes a **10% fee on each transaction** processed through a PAS app (Stripe Connect) and the creator receives the rest. There is no subscription pool and no usage-proportional payout.
+**Business model: 10% of what an app earns.** There is no ProAppStore subscription. The app maker chooses how to charge: a subscription for every user, a subscription for some users (restaurants, drivers), one-off sales, or nothing. The platform takes a **10% fee on what the app earns**, and nothing if it is free. Commission on sales between users is planned, not available; the fee will then be 10% of the commission, not of the whole sale. **The platform does not do payouts:** checkout is off until a platform admin enables it for an app, and makers connecting their own Stripe account is planned.
 
 - **Store**: https://proappstore.online
 - **Docs**: https://docs.proappstore.online/
@@ -108,7 +108,7 @@ video.publish(stream); video.unpublish(); video.leave()
 const res = await app.proxy.fetch('api.example.com/v1/data')
 
 // Platform subscriptions are being removed (proappstore-online/platform#719): do not build on app.subscription.
-// Take payment for what your app sells with app.billing below; the platform fee is 10% per transaction.
+// Take payment for what your app sells with app.billing below; the platform fee is 10% of what the app earns.
 
 // App products (what YOUR app sells, declared in mcp.json `billing`; see platform docs/app-billing.md). Every call is the signed-in user's own.
 const products = await app.billing.products()   // → BillingProduct[] { key, name, amount, currency, modes, interval, graceDays, subject }; 403 until an admin enables billing for the app
@@ -193,7 +193,7 @@ const all = await app.roles.listAll()            // → RoleAssignment[] (owner-
 const license = await app.license.current()
 await app.license.validate('KEY-123')
 
-// Usage tracking (auto-started by default, powers creator payouts)
+// Usage tracking (auto-started by default)
 app.usage.start()   // start tracking (automatic unless opts.usage.auto === false)
 app.usage.stop()    // pause tracking
 app.usage.flush()   // flush pending events
@@ -252,7 +252,7 @@ function GatedApp() {
 }
 ```
 
-Gate states: `'loading'` | `'signed-out'` | `'ready'`. The legacy `'no-subscription'` state and `useProSubscription` go away with platform subscriptions (platform#719); never show an upgrade or subscribe prompt.
+Gate states: `'loading'` | `'signed-out'` | `'ready'`. The legacy `'no-subscription'` state and `useProSubscription` go away with platform subscriptions (platform#719); never prompt for a ProAppStore subscription. An app may offer its own paid plan through `app.billing`.
 
 ### App UI Components (`@proappstore/sdk/ui`)
 
@@ -434,7 +434,7 @@ Full UI component docs: https://docs.proappstore.online/ui/
 | KV storage limit | 1MB/user | 10MB/user |
 | Per-app SQL database | No (use collections) | Yes (full D1, custom schema) |
 | Real-time rooms | 5 rooms, 50 user-hours/day | Uncapped rooms (32 peers/room, 4KB/msg, 100 msg/s/peer) |
-| Payments for what your app sells (Stripe Connect, 10% platform fee) | No | Yes |
+| Payments for what your app sells, including its own subscriptions (10% fee on what it earns) | No | Yes |
 | File storage (R2) | No | Yes (images, videos, 50MB/file) |
 | Maps + geocoding + routing | No | Yes (OpenStreetMap, no Google keys) |
 | Push notifications | No | Yes (Web Push, VAPID) |
@@ -722,7 +722,7 @@ my-app/
 1. **One SDK import.** Use `@proappstore/sdk` — it includes all platform features.
 2. **ProShell or SDK components.** Use `<ProShell>` or individual `@proappstore/sdk/ui` components for auth and profile UI. If an app needs primary navigation, use `renderTopbar` or `hideTopbar`; do not stack a second navbar below the default shell. No custom sign-in buttons.
 3. **No inline secrets.** Use `app.proxy.fetch()` for third-party APIs — it injects keys server-side.
-4. **Monetise only through transactions.** There is no subscription. Apps are free to use; if your app sells something, take payment with `app.billing` so the platform handles it. The platform takes a 10% fee on each transaction (Stripe Connect) and you receive the rest. Do not add your own checkout that bypasses the platform, in-app upgrade prompts or hidden paywalls.
+4. **Charge only through `app.billing`.** Choose what fits: a recurring product for all or some users, one-off products, or nothing. Show the price before anyone pays, enforce access in your SQL with `_pas_entitlements`, and do not add your own checkout. The platform takes 10% of what the app earns.
 5. **Mobile-first.** Test at 375px width. Touch targets ≥ 44px. No horizontal scroll.
 6. **Styling: Tailwind 4 utilities on PAS tokens** (ADR-011), in this order: (1) components for anything that repeats (`@proappstore/sdk/ui`, or app-local components); (2) Tailwind utilities on token colours (`text-ink bg-panel border-line`) written in the component's `className`; (3) `web/src/index.css` holds only `@import "tailwindcss"`, `@source`, the token blocks, `@theme` and `@layer base`/`@layer components` — no unlayered rules, no feature classes, no hex outside the token blocks. Your palette lives in the **values** of the tokens (`--accent: #d86f4d`); migrating to this model changes how tokens are used, never what they are set to.
 
@@ -755,7 +755,7 @@ my-app/
 - **Do NOT import `@freeappstore/sdk` directly.** `@proappstore/sdk` includes everything.
 - **Do NOT build custom auth logic.** Use SDK components/hooks (`ProShell`, `ProfileMenu`, `SignInButton`, `useProAuth`). Custom app navigation is fine when it reuses SDK account controls.
 - **Do NOT add tracking.** No GA, no pixels, no third-party analytics.
-- **Do NOT gate features behind a subscription or upgrade.** Apps are free to use; charge only for discrete things the app sells, through `app.billing`.
+- **Do NOT use or mention a ProAppStore subscription.** There is none. An app’s own paid plan is a recurring product sold through `app.billing`, shown only to the people who would pay for it.
 
 ---
 

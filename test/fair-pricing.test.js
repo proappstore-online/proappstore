@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { calculate } = require('../fair-pricing.js');
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
-test('the platform takes 10 percent of each transaction and the creator receives the rest', () => {
+test('the platform takes 10 percent of what an app earns and the creator keeps the rest', () => {
   const r = calculate({ amount: 20, count: 100 });
   close(r.gross, 2000); close(r.platform, 200); close(r.creator, 1800);
   close(r.unitPlatform, 2); close(r.unitCreator, 18);

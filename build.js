@@ -130,7 +130,7 @@ const platformFeatures = [
   ['Per-app SQL Database', 'Full D1 access. Custom schema, indexes, joins. Your own isolated database.'],
   ['Auth (GitHub + Google + Email)', 'Platform-level sign-in. One account across all Pro apps.'],
   ['Real-time Rooms', 'WebSocket fan-out. Chat, presence, multiplayer. Uncapped on Pro.'],
-  ['Stripe Payments', 'Checkout and webhooks for what your app sells. Platform fee is 10% per transaction; you keep the rest.'],
+  ['Stripe Payments', 'Checkout and webhooks for what your app sells. Platform fee is 10% of what your app earns.'],
   ['Per-user KV + Counters', 'User storage + shared atomic counters for votes, views, leaderboards.'],
   ['File Storage (R2)', 'Upload images, videos, documents. 50 MB per file. SDK: app.storage.upload().'],
   ['Maps + Geocoding + Routing', 'Geocode addresses, driving directions, embed maps. OpenStreetMap powered, no Google keys.'],
