@@ -542,6 +542,17 @@
         "Receipts, refunds and ops console"
       ],
       "about": "Rideshare is a ride-hailing app for riders and drivers. Book a ride now from live fare quotes, reserve one for a later time, or set up a routine that repeats on the days you choose.\n\nPick your pickup by moving a pin on a map that opens at your location, or type an address. Routes come from OpenStreetMap routing, and once a driver accepts you can follow them on the map with the time to pickup.\n\nDrivers apply in the app, go online, accept nearby requests and get turn-by-turn navigation to each stop. Trips include safety tools, receipts and refund requests."
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "category": "business",
+      "icon": "&#127869;",
+      "iconBg": "#7c3aed",
+      "description": "Guests scan the QR code on their table, order from their phone and follow the order. Restaurants get a live order board and menu editor.",
+      "appUrl": "https://menu.proappstore.online",
+      "hostedOn": "r2",
+      "type": "connected"
     }
   ]
 }
