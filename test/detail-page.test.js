@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const { appendRef, propagateRef } = require('../detail-page.js');
+const { appendRef, propagateRef, usableTagline } = require('../detail-page.js');
 const launch = 'https://synthetic-one.proappstore.online/path?mode=demo#section';
 
 function documentFixture(hrefs = [launch]) {
@@ -65,4 +65,10 @@ test('browser startup propagates at DOM readiness without needing listing hydrat
     if (readyState === 'loading') { assert.equal(doc.links[0].href, launch); onReady(); }
     assert.equal(new URL(doc.links[0].href).searchParams.get('ref'), 'testcode');
   }
+});
+
+test('a tagline of one repeated character never replaces the reviewed description', () => {
+  for (const junk of ['x'.repeat(60), '  ' + '-'.repeat(12) + ' ', '', '   ', null, undefined, 42]) assert.equal(usableTagline(junk), null);
+  assert.equal(usableTagline(' Create events, groups and chat. '), 'Create events, groups and chat.');
+  assert.equal(usableTagline('x'.repeat(11)), 'x'.repeat(11));
 });

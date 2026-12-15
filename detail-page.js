@@ -37,8 +37,15 @@
     });
   }
 
+  // The build's rule (usableTagline in scripts/reconcile-catalogue.cjs): one character typed over and over is not copy.
+  function usableTagline(value) {
+    if (typeof value !== "string") return null;
+    var text = value.trim();
+    return text && !/^(.)\1{11,}$/u.test(text) ? text : null;
+  }
+
   if (typeof module === "object" && module.exports) {
-    module.exports = { appendRef: appendRef, propagateRef: propagateRef };
+    module.exports = { appendRef: appendRef, propagateRef: propagateRef, usableTagline: usableTagline };
     return;
   }
   if (document.readyState === "loading") {
@@ -82,7 +89,7 @@
   fetch(API, { cache: "default" })
     .then(function (r) { if (!r.ok) throw new Error("listing fetch " + r.status); return r.json(); })
     .then(function (l) {
-      if (l.tagline) setText("detailTagline", l.tagline);
+      setText("detailTagline", usableTagline(l.tagline));
       if (l.longDescription) {
         $("detailLongDescription").innerHTML = renderMarkdownLite(l.longDescription);
       }
