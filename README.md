@@ -48,14 +48,14 @@ The storefront is rebuilt and redeployed:
 
 | Trigger | When |
 | --- | --- |
-| `schedule` (hourly, at minute 17) | **At most about one hour** after a flip, plus the build (a few minutes). This is the guaranteed bound. GitHub does not guarantee cron start times, so a busy period can add delay. |
-| `repository_dispatch`, type `app-visibility-changed` | **A few minutes**: the deploy starts as soon as the platform sends the event. Optional speed-up; the hourly run is the backstop if it is not sent. |
+| `schedule` (daily at 03:17 UTC) | **By the next daily run** after a flip, plus the build (a few minutes). GitHub does not guarantee cron start times, so a busy period can add delay. |
+| `repository_dispatch`, type `app-visibility-changed` | **A few minutes**: the deploy starts as soon as the platform sends the event. Optional speed-up; the daily run is the backstop if it is not sent. |
 | any push to `main`, or manual dispatch | immediately |
 
 The platform side of the dispatch is a call to
 `POST /repos/proappstore-online/proappstore/dispatches` with
 `{"event_type":"app-visibility-changed"}` from the platform, using a token that can write to this
-repository. Until the platform sends it, the hourly schedule is what bounds the delay.
+repository. Until the platform sends it, the daily schedule is what bounds the delay.
 
 Cached copies of a withdrawn detail page cannot outlive a rebuild either: the Pages route in
 `functions/apps/[[path]].js` checks the compiled `catalogue.json` and answers 404 with

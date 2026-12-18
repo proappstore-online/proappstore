@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Backstop: whatever else happens, a visibility change reaches the storefront within about an hour.
-    - cron: '17 * * * *'
+    # Backstop: a daily fallback ensures visibility changes reach the storefront; immediate dispatch remains immediate.
+    - cron: '17 3 * * *'
   repository_dispatch:
     # Sent by the platform when an app's visibility changes, for an immediate rebuild.
     types: [app-visibility-changed]
