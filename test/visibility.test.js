@@ -207,7 +207,7 @@ test('parseInventory, isPrivateEntry and filterPublic', () => {
 
 test('deploy.yml rebuilds on a schedule and on visibility events, and builds with the live inventory gate', () => {
   const yml = fs.readFileSync(path.join(ROOT, '.github/workflows/deploy.yml'), 'utf8');
-  assert.match(yml, /schedule:\s*\n(?:\s*#.*\n)*\s*- cron: '\d{1,2} \* \* \* \*'/, 'needs an hourly schedule');
+  assert.match(yml, /schedule:\s*\n(?:\s*#.*\n)*\s*- cron: '17 3 \* \* \*'/, 'needs the daily 03:17 UTC backstop schedule');
   assert.match(yml, /repository_dispatch:\s*\n(?:\s*#.*\n)*\s*types: \[app-visibility-changed\]/);
   assert.match(yml, /concurrency:\s*\n(?:\s*#.*\n)*\s*group: deploy-storefront\s*\n\s*cancel-in-progress: false/);
   const step = yml.split(/\n      - name: /).find((s) => s.startsWith('Build storefront'));
@@ -220,7 +220,8 @@ test('deploy.yml rebuilds on a schedule and on visibility events, and builds wit
 
 test('README states the flip-to-storefront time and the fail-closed rule', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.match(readme, /At most about one hour/);
+  assert.match(readme, /daily at 03:17 UTC/);
+  assert.match(readme, /By the next daily run/);
   assert.match(readme, /app-visibility-changed/);
   assert.match(readme, /build fails/);
   assert.match(readme, /PUBLIC_INVENTORY=live/);

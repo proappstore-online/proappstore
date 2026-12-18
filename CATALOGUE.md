@@ -17,7 +17,7 @@ generated detail directories and publishes the reconciled public registry. A
 launch error aborts deployment rather than silently removing healthy apps.
 `catalogue-report.json` distinguishes excluded entries from API records awaiting
 approved listing copy. Complete and review that copy before adding those entries
-to the source catalogue. Visibility/unpublishing changes reconcile by the next daily run at 03:17 UTC.
+to the source catalogue. Visibility/unpublishing changes reconcile by the next daily run at 03:17 UTC; GitHub does not guarantee the scheduled start time, so this is not a guarantee.
 `build.js` also re-reads the public inventory itself (`PUBLIC_INVENTORY=live` in deployment) and
 fails closed, so a private app cannot render even if it slipped into the reconciled registry.
 See README.md for the rebuild triggers and the stated flip-to-storefront time.
